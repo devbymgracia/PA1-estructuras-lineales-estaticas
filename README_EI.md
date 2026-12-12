@@ -16,6 +16,7 @@
 | [Nombre 5] | [Rol] | [Aporte] |
 
  Descripción y objetivo
+
 Actividad 1. Planteamiento del problema y modelado inicial Definan el problema real que resolverán y describan el contexto, los datos de entrada, las restricciones, los procesos principales y la salida esperada. Expliquen qué información se gestionará con arreglos o matrices y por qué estas estructuras resultan pertinentes en una parte de la solución. 
 
 
