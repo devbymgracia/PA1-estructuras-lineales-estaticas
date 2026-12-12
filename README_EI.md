@@ -1,4 +1,4 @@
-# README — Evaluación
+# README — Evaluación Integral
 
 > **Curso:** ALGORITMO Y ESTRUCTURA DE DATOS BASADOS EN INTELIGENCIA ARTIFICIAL  
 > **Código:** 4682 
