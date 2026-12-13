@@ -11,7 +11,7 @@
 |---|---|---|
 | [Nombre 1] | [Rol] | [Aporte] |
 | [Cristian Correa] | [Participante] | [Actividad 1 y 2] |
-| Mauricio Del Carpio | Participante | Actividad 2 y 3 |
+| Mauricio Del Carpio | Participante | Actividad 3 y 4 |
 | [Nombre 4] | [Rol] | [Aporte] |
 | [Nombre 5] | [Rol] | [Aporte] |
 
