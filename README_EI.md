@@ -11,7 +11,7 @@
 |---|---|---|
 | [Nombre 1] | [Rol] | [Aporte] |
 | [Cristian Correa] | [Participante] | [Actividad 1 y 2] |
-| [Nombre 3] | [Rol] | [Aporte] |
+| Mauricio Del Carpio | Participante | Actividad 2 y 3 |
 | [Nombre 4] | [Rol] | [Aporte] |
 | [Nombre 5] | [Rol] | [Aporte] |
 
@@ -25,9 +25,35 @@ Actividad 2. Estructuras lineales estáticas Incorporen al proyecto al menos un 
 
 Actividad 3. Estructuras lineales dinámicas Incorporen listas enlazadas en una parte del sistema donde se justifique el manejo dinámico de datos. Deben evidenciar al menos recorrido, inserción, búsqueda o eliminación. Si la propuesta lo requiere, pueden usar lista simple, doble o circular, pero deben justificar la elección 
 
+Guarda el registro de solicitudes vigentes.
+Por qué una lista enlazada: la cantidad de solicitudes cambia todo el tiempo, y al insertar o quitar un nodo no hay que desplazar los demás, como sí pasa en un arreglo.
+Por qué simple y no doble o circular: solo se recorre hacia adelante y no hay un ciclo de turnos. Una doble gastaría un puntero más por nodo sin necesidad.
+Eficiencia: recorrer, buscar y eliminar son O(n). Insertar al final también es O(n), porque no se guarda un puntero al último nodo.
 
 Actividad 4. Estructuras LIFO y FIFO Incorporen una pila y una cola en una situación coherente del caso. Por ejemplo: pila para historial de acciones, retroceso o deshacer; cola para atención de solicitudes o procesamiento en orden de llegada. Deben explicar por qué se usa una estructura y no la otra en cada escenario. 
 
+El sistema de atención de solicitudes usa una **cola** para los turnos y una **pila** para el historial de acciones. Ambas están implementadas con nodos enlazados en `actividad_3_4.py`.
+
+### Cola (FIFO): turnos de atención
+
+- **Uso:** cada solicitud registrada entra al final de la cola y se atiende desde el frente.
+- **Operaciones:** `encolar` y `desencolar`.
+- **Por qué una cola:** respeta el orden de llegada; quien llegó primero es atendido primero.
+- **Por qué no una pila:** atendería primero al último en llegar y los primeros podrían quedarse esperando.
+- **Eficiencia:** O(1) en ambas operaciones.
+
+### Pila (LIFO): historial y deshacer
+
+- **Uso:** cada registro, cancelación o atención se guarda en la pila.
+- **Operaciones:** `apilar` y `desapilar`.
+- **Por qué una pila:** al deshacer, se revierte primero la acción más reciente.
+- **Por qué no una cola:** desharía primero la acción más antigua.
+- **Eficiencia:** O(1) en ambas operaciones.
+
+### Consideraciones de diseño
+
+- Una solicitud cancelada se elimina de la lista de registro; en la cola queda marcada y se omite cuando le toca.
+- Al deshacer una atención, la solicitud vuelve al frente de la cola para recuperar su turno. Es la única operación que se aparta del FIFO puro.
 
 Actividad 5. Recursividad y ordenamiento recursivo Desarrollen una operación recursiva vinculada al problema y expliquen su funcionamiento. Además, incorporen un algoritmo recursivo de ordenamiento o recorrido, mostrando claramente el caso base y la llamada recursiva. 
 
