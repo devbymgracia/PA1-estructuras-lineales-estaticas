@@ -23,12 +23,12 @@ Actividad 1. Planteamiento del problema y modelado inicial Definan el problema r
 
 En el campus universitario existen diferentes edificios, aulas, laboratorios, bibliotecas y área administrativas. Los estudiantes y visitantes necesitan encontrar rutas para llegar a sus destinos de manera rápida y eficiente. Sin embargo, cuando no conocen la distribución del campus, pueden perder tiempo buscando los lugares o elegir caminos con mayor congestión. por eso se propone desarrollar un sistema inteligente de rutas que permita:
 
-Registrar las ubicaciones del campus.
-Consultar las conexiones entre diferentes edificios.
-Encontrar rutas mediante algoritmos de búsqueda.
-Registrar solicitudes de orientación
-Mantener un historial de acciones.
-Recomendar rutas según las condiciones del campus.
+- Registrar las ubicaciones del campus.
+- Consultar las conexiones entre diferentes edificios.
+- Encontrar rutas mediante algoritmos de búsqueda.
+- Registrar solicitudes de orientación
+- Mantener un historial de acciones.
+- Recomendar rutas según las condiciones del campus.
 
 1.2 Objetivo general
 
@@ -36,20 +36,20 @@ Desarrollar un sistema de recomendación de rutas que utilice estructuras de dat
 
 1.3 Datos de entrada
 
-Nombre de las ubicaciones.
-Conexiones entre edificios.
-Nivel de congestión
-Condiciones Climáticas
-Solicitudes de los estudiantes.
+- Nombre de las ubicaciones.
+- Conexiones entre edificios.
+- Nivel de congestión
+- Condiciones Climáticas
+- Solicitudes de los estudiantes.
 
 1.4 Procesos principales
 
-Registrar ubicaciones.
-Buscar edificios
-Calcular rutas.
-Procesar solicitudes
-Registrar acciones realizadas
-Recomendar rutas mediante decisiones basadas en condiciones.
+1. Registrar ubicaciones.
+2. Buscar edificios
+3. Calcular rutas.
+4. Procesar solicitudes
+5. Registrar acciones realizadas
+6. Recomendar rutas mediante decisiones basadas en condiciones.
 
 1.5 Salida esperada
 
