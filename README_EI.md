@@ -58,6 +58,55 @@ El sistema mostrará la ruta encontrada, las ubicaciones que debe recorrer el es
 
 Actividad 2. Estructuras lineales estáticas Incorporen al proyecto al menos un uso claro de vector y un uso claro de matriz. Deben mostrar operaciones significativas, por ejemplo: almacenamiento, recorrido, búsqueda, ordenamiento, conteo, consolidación o análisis de datos. Expliquen de forma breve la eficiencia básica de lo implementado. 
 
+2.1 Uso de vectores
+
+Se utiliza un vector para almacenar los nombres de las ubicaciones del campus.
+
+```
+String[] ubicaciones = {
+       "Entrada Principal",
+       "Biblioteca",
+       "Laboratorio",
+       "Cafeteria",
+       "Aulas",
+       "Administración"
+};
+```
+
+Operaciones realizadas:
+
+- Almacenamiento de ubicaciones.
+- Recorrido del vector
+- Búsqueda de edificios
+- Consulta de información
+
+2.2 Uso de matrices
+
+Se utiliza una matriz para representar las conexiones entre las diferentes ubicaciones.
+
+```
+int[][] conexiones = {
+       {0, 1, 1, 0, 0, 0},
+       {1, 0, 1, 1, 0, 0},
+       {1, 1, 0, 0, 1, 0},
+       {0, 1, 0, 0, 1, 1},
+       {0, 0, 1, 1, 0, 1},
+       {0, 0, 0, 1, 1, 0}
+};
+```
+
+Interpretación:
+
+- El valor 1 representa una conexión entre dos ubicaciones.
+- El valor 0 representa que no existe una conexión directa.
+- Las filas y columnas representan los edificios.
+
+2.3 Eficacia
+- Recorrer un vector: O(n).
+- Buscar un elemento en un vector: O(n).
+- Consultar una conexión en una matriz: O(1).
+- Recorrer toda la matriz: O(n²).
+
 
 Actividad 3. Estructuras lineales dinámicas Incorporen listas enlazadas en una parte del sistema donde se justifique el manejo dinámico de datos. Deben evidenciar al menos recorrido, inserción, búsqueda o eliminación. Si la propuesta lo requiere, pueden usar lista simple, doble o circular, pero deben justificar la elección 
 
