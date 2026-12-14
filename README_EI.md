@@ -19,6 +19,42 @@
 
 Actividad 1. Planteamiento del problema y modelado inicial Definan el problema real que resolverán y describan el contexto, los datos de entrada, las restricciones, los procesos principales y la salida esperada. Expliquen qué información se gestionará con arreglos o matrices y por qué estas estructuras resultan pertinentes en una parte de la solución. 
 
+1.1 Descripción del problema
+
+En el campus universitario existen diferentes edificios, aulas, laboratorios, bibliotecas y área administrativas. Los estudiantes y visitantes necesitan encontrar rutas para llegar a sus destinos de manera rápida y eficiente. Sin embargo, cuando no conocen la distribución del campus, pueden perder tiempo buscando los lugares o elegir caminos con mayor congestión. por eso se propone desarrollar un sistema inteligente de rutas que permita:
+
+Registrar las ubicaciones del campus.
+Consultar las conexiones entre diferentes edificios.
+Encontrar rutas mediante algoritmos de búsqueda.
+Registrar solicitudes de orientación
+Mantener un historial de acciones.
+Recomendar rutas según las condiciones del campus.
+
+1.2 Objetivo general
+
+Desarrollar un sistema de recomendación de rutas que utilice estructuras de datos y algoritmos para mejorar la orientación y desplazamiento de los estudiantes dentro de un campus universitario.
+
+1.3 Datos de entrada
+
+Nombre de las ubicaciones.
+Conexiones entre edificios.
+Nivel de congestión
+Condiciones Climáticas
+Solicitudes de los estudiantes.
+
+1.4 Procesos principales
+
+Registrar ubicaciones.
+Buscar edificios
+Calcular rutas.
+Procesar solicitudes
+Registrar acciones realizadas
+Recomendar rutas mediante decisiones basadas en condiciones.
+
+1.5 Salida esperada
+
+El sistema mostrará la ruta encontrada, las ubicaciones que debe recorrer el estudiante y una recomendación según las condiciones del campus.
+
 
 Actividad 2. Estructuras lineales estáticas Incorporen al proyecto al menos un uso claro de vector y un uso claro de matriz. Deben mostrar operaciones significativas, por ejemplo: almacenamiento, recorrido, búsqueda, ordenamiento, conteo, consolidación o análisis de datos. Expliquen de forma breve la eficiencia básica de lo implementado. 
 
