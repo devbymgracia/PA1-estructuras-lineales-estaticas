@@ -12,7 +12,7 @@
 | [Nombre 1] | [Rol] | [Aporte] |
 | [Cristian Correa] | [Participante] | [Actividad 1 y 2] |
 | Mauricio Del Carpio | Participante | Actividad 3 y 4 |
-| [Nombre 4] | [Rol] | [Aporte] |
+| Diana Romero Pariona | Participante | Actividad 6 y 8 |
 | [Nombre 5] | [Rol] | [Aporte] |
 
  Descripción y objetivo
@@ -144,6 +144,72 @@ Actividad 5. Recursividad y ordenamiento recursivo Desarrollen una operación re
 
 
 Actividad 6. Grafos y búsqueda Modelen una parte del problema mediante un grafo y apliquen al menos uno de los recorridos o búsquedas trabajados en el curso: DFS, BFS o A*. Deben explicar la representación elegida, la lógica del algoritmo y la utilidad del resultado obtenido. 
+
+6.1. Representación del problema mediante un grafo
+Para el desarrollo del sistema inteligente de rutas del campus universitario, se utilizará un grafo no dirigido y ponderado, donde se representarán las diferentes ubicaciones del campus y las conexiones existentes entre ellas.
+Vértices (nodos): representan los lugares del campus, como edificios, aulas, laboratorios, bibliotecas y áreas administrativas.
+Aristas: representan los caminos o conexiones que permiten desplazarse de una ubicación a otra.
+Pesos: representan la distancia en metros o el tiempo estimado para trasladarse entre dos ubicaciones.
+Por ejemplo, se puede representar una parte del campus de la siguiente manera:
+Grafo de ubicaciones del campus
+Representación conceptual. Los nodos corresponden a ubicaciones y las conexiones a caminos transitables.
+Para el ejemplo práctico, se consideran las siguientes ubicaciones:
+
+|Código | Ubicación|
+|A |Entrada principal|
+|B |Biblioteca|
+|C|Edificio de aulas|
+|D|Laboratorio|
+|E|Cafetería|
+|F|Área administrativa|
+
+Las conexiones y distancias entre las ubicaciones serán:
+
+|Conexión |Distancia|
+|A - B| 100 m|
+|A - C|150 m|
+|B - D|120 m|
+|B - E|180 m|
+|C - D|80 m|
+|D - F|100 m|
+|E - F|90 m|
+
+
+6.2. Algoritmo de búsqueda seleccionado: BFS
+Se utilizará el algoritmo BFS (Breadth-First Search o búsqueda en anchura), que permite recorrer un grafo explorando primero los nodos más cercanos al punto de partida antes de continuar con los siguientes niveles.
+La lógica del algoritmo es la siguiente:
+Seleccionar la ubicación de origen.
+Marcar el nodo inicial como visitado e introducirlo en una cola.
+Extraer el primer nodo de la cola.
+Revisar sus nodos vecinos y agregar a la cola aquellos que todavía no fueron visitados.
+Repetir el procedimiento hasta encontrar el destino o recorrer todos los nodos disponibles.
+Reconstruir la ruta encontrada utilizando los nodos predecesores.
+
+6.3. Aplicación del algoritmo
+Supongamos que un estudiante se encuentra en la entrada principal (A) y necesita llegar al área administrativa (F).
+El algoritmo BFS realizará el recorrido considerando las conexiones disponibles:
+
+Inicio: A (Entrada principal).
+Primer nivel: B (Biblioteca) y C (Edificio de aulas).
+Segundo nivel: D (Laboratorio) y E (Cafetería).
+Tercer nivel: F (Área administrativa).
+
+Una de las rutas encontradas será:
+Ruta encontrada
+A. Entrada principal
+B. Biblioteca
+D. Laboratorio
+F. Área administrativa
+
+6.4. Utilidad del resultado obtenido
+La aplicación del algoritmo BFS permite encontrar una ruta entre dos ubicaciones del campus, facilitando la orientación de estudiantes y visitantes.
+Este algoritmo resulta útil para:
+Encontrar caminos con la menor cantidad de conexiones entre dos ubicaciones.
+Facilitar la orientación de personas que desconocen el campus.
+Reducir el tiempo de búsqueda de edificios y ambientes.
+Servir como base para el sistema de recomendaciones de rutas.
+
+
 
 
 Actividad 7. Árbol o decisión basada en IA básica Integren un árbol o una estructura de decisión que permita clasificar, recomendar o apoyar la toma de decisiones. Deben explicar cómo se relaciona esta parte con la IA básica abordada en el sílabo y qué decisión produce dentro del sistema. 
