@@ -498,9 +498,6 @@ public class CampusIA {
     }
 }
 ```
-## Código fuente
-
-Ver el archivo [`CampusIA.java`](CampusIA.java).
 
 Actividad 8. Integración final y sustentación Presenten el sistema de manera articulada. La solución debe incluir GitHub, README, explicación técnica, video en YouTube con cámaras prendidas y exposición final del equipo
 
