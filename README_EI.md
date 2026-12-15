@@ -155,25 +155,24 @@ Grafo de ubicaciones del campus
 Representación conceptual. Los nodos corresponden a ubicaciones y las conexiones a caminos transitables.
 Para el ejemplo práctico, se consideran las siguientes ubicaciones:
 
-|Código | Ubicación|
-|A |Entrada principal|
-|B |Biblioteca|
-|C|Edificio de aulas|
-|D|Laboratorio|
-|E|Cafetería|
-|F|Área administrativa|
+| Código | Ubicación |
+| A | Entrada principal |
+| B | Biblioteca |
+| C | Edificio de aulas |
+| D | Laboratorio |
+| E | Cafetería |
+| F | Área administrativa |
 
 Las conexiones y distancias entre las ubicaciones serán:
 
-|Conexión |Distancia|
-|A - B| 100 m|
-|A - C|150 m|
-|B - D|120 m|
-|B - E|180 m|
-|C - D|80 m|
-|D - F|100 m|
-|E - F|90 m|
-
+| Conexión | Distancia |
+| A - B | 100 m |
+| A - C | 150 m |
+| B - D | 120 m | 
+| B - E | 180 m |
+| C - D | 80 m |
+| D - F | 100 m |
+| E - F | 90 m |
 
 6.2. Algoritmo de búsqueda seleccionado: BFS
 Se utilizará el algoritmo BFS (Breadth-First Search o búsqueda en anchura), que permite recorrer un grafo explorando primero los nodos más cercanos al punto de partida antes de continuar con los siguientes niveles.
