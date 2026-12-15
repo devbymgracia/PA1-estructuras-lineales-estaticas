@@ -311,7 +311,192 @@ apoyado por BFS y DFS para consultas puntuales.
 ## Ejecución
 
 ```
-java CampusIA.java
+import java.util.*;
+
+/**
+ * Módulo de orientación del campus
+ * Actividad 5: Recursividad y ordenamiento recursivo
+ * Actividad 7: Árbol de decisión basado en IA básica
+ */
+public class CampusIA {
+
+    // ============================================================
+    // GRAFO DEL CAMPUS (mismo de Proceso de Aprendizaje 4)
+    // ============================================================
+    static Map<String, Map<String, Integer>> grafo = new LinkedHashMap<>();
+
+    static void arista(String a, String b, int metros) {
+        grafo.computeIfAbsent(a, k -> new LinkedHashMap<>()).put(b, metros);
+        grafo.computeIfAbsent(b, k -> new LinkedHashMap<>()).put(a, metros);
+    }
+
+    static void construirGrafo() {
+        arista("E", "AD", 50);
+        arista("E", "C", 80);
+        arista("E", "B", 120);
+        arista("AD", "B", 70);
+        arista("C", "AU", 100);
+        arista("B", "P", 90);
+        arista("B", "L", 150);
+        arista("AU", "P", 60);
+        arista("P", "L", 70);
+    }
+
+    static class Ruta {
+        List<String> nodos;
+        int metros;
+
+        Ruta(List<String> nodos, int metros) {
+            this.nodos = nodos;
+            this.metros = metros;
+        }
+
+        int tramos() { return nodos.size() - 1; }
+
+        public String toString() {
+            return String.join(" -> ", nodos) + "  (" + metros + " m, " + tramos() + " tramos)";
+        }
+    }
+
+    // ============================================================
+    // ACTIVIDAD 5 - OPERACIÓN RECURSIVA: buscar TODAS las rutas
+    // posibles entre dos lugares (recorrido DFS con retroceso)
+    // ============================================================
+    static void explorarRutas(String actual, String destino, Set<String> visitados,
+                              List<String> camino, int metros, List<Ruta> resultado) {
+        visitados.add(actual);
+        camino.add(actual);
+
+        if (actual.equals(destino)) {
+            // CASO BASE: se llegó al destino, se guarda la ruta
+            resultado.add(new Ruta(new ArrayList<>(camino), metros));
+        } else {
+            for (Map.Entry<String, Integer> vecino : grafo.get(actual).entrySet()) {
+                if (!visitados.contains(vecino.getKey())) {
+                    // LLAMADA RECURSIVA: se explora desde el vecino
+                    explorarRutas(vecino.getKey(), destino, visitados, camino,
+                            metros + vecino.getValue(), resultado);
+                }
+            }
+        }
+
+        // Retroceso: se deshace el paso para probar otras ramas
+        visitados.remove(actual);
+        camino.remove(camino.size() - 1);
+    }
+
+    // ============================================================
+    // ACTIVIDAD 5 - ORDENAMIENTO RECURSIVO: Merge Sort de rutas
+    // ============================================================
+    static List<Ruta> mergeSort(List<Ruta> lista, Comparator<Ruta> criterio) {
+        // CASO BASE: una lista de 0 o 1 elemento ya está ordenada
+        if (lista.size() <= 1) {
+            return lista;
+        }
+        int mitad = lista.size() / 2;
+        // LLAMADAS RECURSIVAS sobre cada mitad
+        List<Ruta> izq = mergeSort(new ArrayList<>(lista.subList(0, mitad)), criterio);
+        List<Ruta> der = mergeSort(new ArrayList<>(lista.subList(mitad, lista.size())), criterio);
+        return mezclar(izq, der, criterio);
+    }
+
+    static List<Ruta> mezclar(List<Ruta> izq, List<Ruta> der, Comparator<Ruta> criterio) {
+        List<Ruta> res = new ArrayList<>();
+        int i = 0, j = 0;
+        while (i < izq.size() && j < der.size()) {
+            if (criterio.compare(izq.get(i), der.get(j)) <= 0) res.add(izq.get(i++));
+            else res.add(der.get(j++));
+        }
+        while (i < izq.size()) res.add(izq.get(i++));
+        while (j < der.size()) res.add(der.get(j++));
+        return res;
+    }
+
+    // ============================================================
+    // ACTIVIDAD 7 - ÁRBOL DE DECISIÓN
+    // Decide qué algoritmo usa el módulo según la consulta del estudiante
+    // ============================================================
+    static class Consulta {
+        boolean exploracionGeneral;   // ¿verificar zonas / rutas de evacuación?
+        boolean priorizaMetros;       // ¿quiere la ruta más corta en metros?
+
+        Consulta(boolean exploracionGeneral, boolean priorizaMetros) {
+            this.exploracionGeneral = exploracionGeneral;
+            this.priorizaMetros = priorizaMetros;
+        }
+    }
+
+    static class NodoDecision {
+        String pregunta;      // nodo interno
+        NodoDecision si, no;
+        String decision;      // hoja
+
+        NodoDecision(String pregunta, NodoDecision si, NodoDecision no) {
+            this.pregunta = pregunta; this.si = si; this.no = no;
+        }
+
+        NodoDecision(String decision) { this.decision = decision; }
+    }
+
+    static NodoDecision construirArbol() {
+        return new NodoDecision(
+                "¿Es una exploración general o rutas de evacuación?",
+                new NodoDecision("DFS: listar y explorar todas las rutas"),
+                new NodoDecision(
+                        "¿Prioriza la menor distancia en metros?",
+                        new NodoDecision("A*: ruta de menor distancia"),
+                        new NodoDecision("BFS: ruta con menos tramos")));
+    }
+
+    static String respuesta(NodoDecision nodo, Consulta c) {
+        // CASO BASE: se llegó a una hoja
+        if (nodo.decision != null) return nodo.decision;
+
+        boolean r = nodo.pregunta.startsWith("¿Es una exploración")
+                ? c.exploracionGeneral : c.priorizaMetros;
+        System.out.println("  Pregunta: " + nodo.pregunta + " -> " + (r ? "SÍ" : "NO"));
+        // LLAMADA RECURSIVA hacia la rama elegida
+        return respuesta(r ? nodo.si : nodo.no, c);
+    }
+
+    // ============================================================
+    // PRUEBA
+    // ============================================================
+    public static void main(String[] args) {
+        construirGrafo();
+
+        System.out.println("=== ACTIVIDAD 5: RECURSIVIDAD Y ORDENAMIENTO ===");
+        List<Ruta> rutas = new ArrayList<>();
+        explorarRutas("E", "L", new HashSet<>(), new ArrayList<>(), 0, rutas);
+        System.out.println("Rutas encontradas de E (Entrada) a L (Laboratorio): " + rutas.size());
+
+        System.out.println("\nOrdenadas por distancia (Merge Sort recursivo):");
+        for (Ruta r : mergeSort(rutas, Comparator.comparingInt(x -> x.metros)))
+            System.out.println("  " + r);
+
+        System.out.println("\nOrdenadas por cantidad de tramos (Merge Sort recursivo):");
+        for (Ruta r : mergeSort(rutas, Comparator.comparingInt(Ruta::tramos)))
+            System.out.println("  " + r);
+
+        System.out.println("\n=== ACTIVIDAD 7: ÁRBOL DE DECISIÓN ===");
+        NodoDecision arbol = construirArbol();
+
+        Consulta[] casos = {
+                new Consulta(false, true),   // ruta más corta
+                new Consulta(false, false),  // menos edificios
+                new Consulta(true, false)    // evacuación / exploración
+        };
+        String[] textos = {
+                "Estudiante pide la ruta más corta",
+                "Estudiante quiere pasar por menos edificios",
+                "Administrador verifica rutas de evacuación"
+        };
+        for (int i = 0; i < casos.length; i++) {
+            System.out.println("\nCaso " + (i + 1) + ": " + textos[i]);
+            System.out.println("  DECISIÓN: " + respuesta(arbol, casos[i]));
+        }
+    }
+}
 ```
 ## Código fuente
 
