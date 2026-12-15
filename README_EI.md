@@ -156,6 +156,7 @@ Representación conceptual. Los nodos corresponden a ubicaciones y las conexione
 Para el ejemplo práctico, se consideran las siguientes ubicaciones:
 
 | Código | Ubicación |
+|---|---|
 | A | Entrada principal |
 | B | Biblioteca |
 | C | Edificio de aulas |
