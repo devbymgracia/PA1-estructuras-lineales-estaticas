@@ -166,6 +166,7 @@ Para el ejemplo práctico, se consideran las siguientes ubicaciones:
 Las conexiones y distancias entre las ubicaciones serán:
 
 | Conexión | Distancia |
+|---|---|
 | A - B | 100 m |
 | A - C | 150 m |
 | B - D | 120 m | 
