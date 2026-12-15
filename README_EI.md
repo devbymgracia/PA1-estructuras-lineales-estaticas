@@ -13,7 +13,7 @@
 | [Cristian Correa] | [Participante] | [Actividad 1 y 2] |
 | Mauricio Del Carpio | Participante | Actividad 3 y 4 |
 | Diana Romero Pariona | Participante | Actividad 6 y 8 |
-| [Nombre 5] | [Rol] | [Aporte] |
+| Mariagracia Cadillo Jiménez | Participante | Actividad 5 y 7 |
 
  Descripción y objetivo
 
@@ -140,7 +140,59 @@ El sistema de atención de solicitudes usa una **cola** para los turnos y una **
 - Una solicitud cancelada se elimina de la lista de registro; en la cola queda marcada y se omite cuando le toca.
 - Al deshacer una atención, la solicitud vuelve al frente de la cola para recuperar su turno. Es la única operación que se aparta del FIFO puro.
 
-Actividad 5. Recursividad y ordenamiento recursivo Desarrollen una operación recursiva vinculada al problema y expliquen su funcionamiento. Además, incorporen un algoritmo recursivo de ordenamiento o recorrido, mostrando claramente el caso base y la llamada recursiva. 
+## Actividad 5. Recursividad y ordenamiento recursivo
+
+### 5.1 Operación recursiva vinculada al problema
+
+Se desarrolló la operación `explorarRutas`, que encuentra **todas las rutas posibles**
+entre dos ubicaciones del campus (por ejemplo, de la Entrada al Laboratorio). Usa un
+recorrido en profundidad (DFS) con retroceso (backtracking) sobre el grafo del campus.
+
+**Funcionamiento:**
+1. Se marca el nodo actual como visitado y se agrega al camino.
+2. Si el nodo actual es el destino, se guarda la ruta con su distancia total.
+3. Si no, se llama de nuevo a la función por cada vecino que aún no fue visitado.
+4. Al terminar, se quita el nodo del camino y de los visitados para poder probar otras ramas.
+
+| Elemento | Explicación |
+|---|---|
+| Caso base | El nodo actual es el destino: se guarda la ruta y no se sigue explorando. |
+| Llamada recursiva | `explorarRutas(vecino, destino, ...)` por cada vecino no visitado. |
+| Condición de finalización | Se agotan los vecinos no visitados o se llega al destino. |
+
+Resultado: se encontraron **6 rutas** de E (Entrada) a L (Laboratorio).
+
+### 5.2 Algoritmo recursivo de ordenamiento: Merge Sort
+
+Las rutas encontradas se ordenan con Merge Sort según un criterio intercambiable:
+distancia en metros o cantidad de tramos.
+
+| Elemento | Explicación |
+|---|---|
+| Caso base | Una lista de 0 o 1 ruta ya está ordenada. |
+| Llamada recursiva | `mergeSort` sobre la mitad izquierda y sobre la mitad derecha. |
+| Combinación | `mezclar` une las dos mitades ya ordenadas. |
+
+Costo aproximado: **O(n log n)**.
+
+**Ordenadas por distancia:**
+
+| Ruta | Metros | Tramos |
+|---|---|---|
+| E -> AD -> B -> L | 270 | 3 |
+| E -> B -> L | 270 | 2 |
+| E -> AD -> B -> P -> L | 280 | 4 |
+| E -> B -> P -> L | 280 | 3 |
+| E -> C -> AU -> P -> L | 310 | 4 |
+| E -> C -> AU -> P -> B -> L | 480 | 5 |
+
+La mejor ruta mide 270 m, igual que el resultado obtenido con A* en el Proceso de
+Aprendizaje 4. Al ordenar por tramos, la primera es E -> B -> L (2 tramos).
+
+**Por qué es útil el enfoque recursivo:** el grafo tiene ramas anidadas que se
+exploran de forma natural con llamadas recursivas, y Merge Sort divide el problema en
+partes más pequeñas (divide y vencerás) con un costo eficiente.
+
 
 
 Actividad 6. Grafos y búsqueda Modelen una parte del problema mediante un grafo y apliquen al menos uno de los recorridos o búsquedas trabajados en el curso: DFS, BFS o A*. Deben explicar la representación elegida, la lógica del algoritmo y la utilidad del resultado obtenido. 
@@ -213,8 +265,57 @@ Servir como base para el sistema de recomendaciones de rutas.
 
 
 
-Actividad 7. Árbol o decisión basada en IA básica Integren un árbol o una estructura de decisión que permita clasificar, recomendar o apoyar la toma de decisiones. Deben explicar cómo se relaciona esta parte con la IA básica abordada en el sílabo y qué decisión produce dentro del sistema. 
+## Actividad 7. Árbol de decisión basado en IA básica
 
+### 7.1 Estructura del árbol
+
+El árbol decide **qué algoritmo debe ejecutar el módulo** según la consulta del usuario:
+
+```
+¿Es una exploración general o rutas de evacuación?
+├── SÍ -> DFS: listar y explorar todas las rutas
+└── NO -> ¿Prioriza la menor distancia en metros?
+          ├── SÍ -> A*: ruta de menor distancia
+          └── NO -> BFS: ruta con menos tramos
+```
+
+Cada nodo interno es una pregunta y cada hoja es una decisión. La clasificación se
+hace de forma recursiva: el caso base es llegar a una hoja y la llamada recursiva
+avanza por la rama que corresponde a la respuesta.
+
+### 7.2 Relación con la IA básica del sílabo
+
+- **Sistema basado en reglas (IA simbólica):** el árbol representa el razonamiento de
+  un experto que elige el algoritmo adecuado según la situación.
+- **Búsqueda heurística:** una de las decisiones posibles es A*, que usa conocimiento
+  del problema para llegar a la meta.
+- **Agentes inteligentes:** el sistema percibe la consulta, evalúa las condiciones y
+  decide una acción.
+- **Aprendizaje supervisado:** los árboles de decisión son la base de modelos de
+  machine learning, donde las reglas se aprenden a partir de datos en lugar de
+  escribirse a mano.
+
+### 7.3 Decisión que produce dentro del sistema
+
+| Caso | Decisión |
+|---|---|
+| Estudiante pide la ruta más corta | A* |
+| Estudiante quiere pasar por menos edificios | BFS |
+| Administrador verifica rutas de evacuación | DFS |
+
+Esto formaliza la conclusión del Proceso de Aprendizaje 4: A* como núcleo del módulo,
+apoyado por BFS y DFS para consultas puntuales.
+
+---
+
+## Ejecución
+
+```
+java CampusIA.java
+```
+## Código fuente
+
+Ver el archivo [`CampusIA.java`](CampusIA.java).
 
 Actividad 8. Integración final y sustentación Presenten el sistema de manera articulada. La solución debe incluir GitHub, README, explicación técnica, video en YouTube con cámaras prendidas y exposición final del equipo
 
