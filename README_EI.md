@@ -514,7 +514,7 @@ Actividad 8. Integración final y sustentación Presenten el sistema de manera a
 
 ## 6. Video de exposición
 
-**Video público de YouTube:** [PEGAR AQUÍ EL ENLACE]
+**Video público de YouTube:** [https://youtu.be/cisEZnwWGeY?si=YiDWP7ih_sgw2O4J]
 
 Todos los integrantes deben participar en la exposición con sus cámaras prendidas y explicar el procedimiento, la solución desarrollada y las decisiones tomadas.
 
