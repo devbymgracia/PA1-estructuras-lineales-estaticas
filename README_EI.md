@@ -509,10 +509,9 @@ Actividad 8. Integración final y sustentación Presenten el sistema de manera a
 | Integrante | Desarrollo | Pruebas | Documentación | Exposición | Evidencia de participación |
 |---|---|---|---|---|---|
 | [Nombre 1] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
-| [Nombre 2] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| [Correa Barriga Cristian Martin] | [Alta] | [Alta] | [Alta] | [Sí] | [INFORME + ACTIVIDAD 1 Y 2 + VIDEO] |
 | [Nombre 3] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 | ROMERO PARIONA DIANA | Alta | Alta | Alta | Sí | INFORME + ACTIVIDAD 6 Y 8 + VIDEO |
-| [Nombre 5] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 
 ## 6. Video de exposición
 
@@ -522,10 +521,14 @@ Todos los integrantes deben participar en la exposición con sus cámaras prendi
 
 ## 7. Conclusiones
 
-- [Conclusión 1]
-- [Conclusión 2]
-- [Conclusión 3]
+La recursividad permite explorar el grafo del campus de forma organizada: cada llamada resuelve una versión más pequeña del problema hasta llegar al caso base, que es encontrar el destino.
+
+Merge Sort es un algoritmo recursivo eficiente (O(n log n)) que permite ordenar las rutas por distintos criterios, como distancia o cantidad de tramos, y así identificar la mejor opción.
+
+El árbol de decisión permite al sistema elegir automáticamente el algoritmo más adecuado (A*, BFS o DFS) según la consulta, lo que muestra cómo una regla simple de IA básica mejora la solución.
+
+La integración de recursividad, ordenamiento y árbol de decisión permite construir un módulo de orientación del campus más completo, eficiente y justificable.
 
 ---
 
-**Última actualización:** [DD/MM/AAAA]
+**Última actualización:** [15/12/2026]
