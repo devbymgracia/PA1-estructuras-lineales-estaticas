@@ -509,7 +509,7 @@ Actividad 8. Integración final y sustentación Presenten el sistema de manera a
 |---|---|---|---|---|---|
 | [Nombre 1] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
 | [Correa Barriga Cristian Martin] | [Alta] | [Alta] | [Alta] | [Sí] | [INFORME + ACTIVIDAD 1 Y 2 + VIDEO] |
-| [Nombre 3] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| Mauricio Del Carpio Torres | Alta | Alta | Alta | Sí | Actividad 3 y 4 + Exposicion |
 | ROMERO PARIONA DIANA | Alta | Alta | Alta | Sí | INFORME + ACTIVIDAD 6 Y 8 + VIDEO |
 
 ## 6. Video de exposición
