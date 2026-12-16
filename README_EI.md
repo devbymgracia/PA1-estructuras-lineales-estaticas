@@ -507,7 +507,7 @@ Actividad 8. Integración final y sustentación Presenten el sistema de manera a
 
 | Integrante | Desarrollo | Pruebas | Documentación | Exposición | Evidencia de participación |
 |---|---|---|---|---|---|
-| [Nombre 1] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Alta/Media/Baja] | [Sí/No] | [Commits, avances, etc.] |
+| Mariagracia Cadillo Jiménez  | Alta | Alta | Alta | Sí | 5 y 7 + Video |
 | [Correa Barriga Cristian Martin] | [Alta] | [Alta] | [Alta] | [Sí] | [INFORME + ACTIVIDAD 1 Y 2 + VIDEO] |
 | Mauricio Del Carpio Torres | Alta | Alta | Alta | Sí | Actividad 3 y 4 + Exposicion |
 | ROMERO PARIONA DIANA | Alta | Alta | Alta | Sí | INFORME + ACTIVIDAD 6 Y 8 + VIDEO |
