@@ -9,7 +9,6 @@
 
 | Integrante | Rol | Aporte principal |
 |---|---|---|
-| [Nombre 1] | [Rol] | [Aporte] |
 | [Cristian Correa] | [Participante] | [Actividad 1 y 2] |
 | Mauricio Del Carpio | Participante | Actividad 3 y 4 |
 | Diana Romero Pariona | Participante | Actividad 6 y 8 |
